@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>예수님과 함께 네컷 사진관</title>
+<title>예수님 생일 축하 네컷 사진관 · 예수가족교회</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
@@ -11,12 +11,12 @@
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/selfie_segmentation.js" crossorigin="anonymous"></script>
 <style>
   :root {
-    --bg: #FFD3E5;
-    --bg-sub: #FFB3D1;
-    --frame: #FFF9EC;
-    --accent: #910216;
-    --accent-soft: #E0559A;
-    --text: #5B0A16;
+    --bg: #3B5C7D;
+    --bg-sub: #27405C;
+    --frame: #2B4666;
+    --accent: #C94A38;
+    --accent-soft: #E9C46A;
+    --text: #FFFFFF;
   }
 
   * {
@@ -205,7 +205,7 @@
   }
 </style>
 </head>
-<body class="pattern-dots">
+<body class="pattern-solid">
 
   <!-- Hidden Print Container -->
   <div id="printArea">
@@ -222,15 +222,15 @@
       <!-- Left Info & Action -->
       <div class="md:col-span-7 flex flex-col items-center md:items-start text-center md:text-left">
         <div id="homeBadge" class="font-jua inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm md:text-base mb-4 shadow-sm" style="background-color: rgba(255,255,255,0.85); color: var(--accent);">
-          <span id="homeBadgeEmoji">🎂</span>
-          <span id="homeSubLabel">Happy Birthday Party!</span>
+          <span id="homeBadgeEmoji">🎄</span>
+          <span id="homeSubLabel">Merry Christmas with Jesus</span>
         </div>
 
-        <h1 id="homeTitle" class="font-jua text-4xl sm:text-6xl lg:text-7xl leading-tight tracking-tight mb-3 sm:mb-4 whitespace-pre-line" style="color: var(--text); text-shadow: 0 4px 16px rgba(15,23,42,0.38);">우리들의
+        <h1 id="homeTitle" class="font-jua text-4xl sm:text-6xl lg:text-7xl leading-tight tracking-tight mb-3 sm:mb-4 whitespace-pre-line" style="color: var(--text); text-shadow: 0 4px 16px rgba(15,23,42,0.38);">예수님과 함께
 네컷 사진관</h1>
 
-        <p id="homeDesc" class="text-base sm:text-lg font-medium mb-8 max-w-md leading-relaxed whitespace-pre-line opacity-90">즐거운 포즈를 따라서 4번 찍어요.
-다 찍으면 예쁜 프레임에 완성돼요!</p>
+        <p id="homeDesc" class="text-base sm:text-lg font-medium mb-8 max-w-md leading-relaxed whitespace-pre-line opacity-90">오른쪽 예수님 포즈에 맞춰
+왼쪽에 서서 하트와 포옹을 완성해요!</p>
 
         <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 w-full">
           <button id="startShootBtn" type="button" class="kiosk-btn font-jua text-2xl sm:text-3xl px-10 py-4 cursor-pointer">
@@ -685,10 +685,10 @@
       subTitle: 'Merry Christmas with Jesus',
       homeTitle: '예수님과 함께\n네컷 사진관',
       homeDesc: '오른쪽 예수님 포즈에 맞춰\n왼쪽에 서서 하트와 포옹을 완성해요!',
-      frameTitle: '예수님과 한 컷 ♥',
+      frameTitle: '예수님 생일 축하해요 ♥',
       speech: '언제나 함께해! 사랑해 ♥',
-      eventName: '예수님 생일카페 네컷',
-      eventMeta: '2026. 12. 25 · 성탄 포토부스',
+      eventName: '예수님 생일 축하 네컷 사진관',
+      eventMeta: '2026. 12. 25 · 예수가족교회',
       poses: [
         { emoji: '🫶', text: '예수님과 나란히 볼하트!' },
         { emoji: '💗', text: '두 팔로 큰 손머리하트!' },
@@ -699,7 +699,7 @@
   };
 
   /* ==================== DEFAULT STATE ==================== */
-  const STORAGE_KEY = 'event_fourcut_kiosk_v7';
+  const STORAGE_KEY = 'event_fourcut_kiosk_v8';
 
   const defaultConfig = () => ({
     presetId: 'jesusCollab',

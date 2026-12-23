@@ -1100,6 +1100,80 @@
     }
   }
 
+  // Universal RGBA pixel filter fallback so filters work 100% on iOS Safari / KakaoTalk / Mobile WebView
+  // (where ctx.filter is silently ignored!). Preserves alpha channel for transparent person cutouts.
+  function clamp255(v) { return v < 0 ? 0 : (v > 255 ? 255 : v); }
+
+  function applyPixelFilterToCanvas(canvas, filterName) {
+    if (!filterName || filterName === 'none') return;
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width;
+    const h = canvas.height;
+    let imgData;
+    try {
+      imgData = ctx.getImageData(0, 0, w, h);
+    } catch (_) {
+      return;
+    }
+    const d = imgData.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const a = d[i + 3];
+      if (a === 0) continue;
+      let r = d[i], g = d[i + 1], b = d[i + 2];
+
+      if (filterName === 'bright') {
+        r = (r - 128) * 1.05 + 128 + 20;
+        g = (g - 128) * 1.05 + 128 + 20;
+        b = (b - 128) * 1.05 + 128 + 22;
+      } else if (filterName === 'warm') {
+        r = r * 1.08 + 14;
+        g = g * 1.03 + 6;
+        b = b * 0.90;
+      } else if (filterName === 'vintage') {
+        const sr = r * 0.393 + g * 0.769 + b * 0.189;
+        const sg = r * 0.349 + g * 0.686 + b * 0.168;
+        const sb = r * 0.272 + g * 0.534 + b * 0.131;
+        r = (r * 0.52 + sr * 0.48) * 0.96 + 10;
+        g = (g * 0.52 + sg * 0.48) * 0.94 + 8;
+        b = (b * 0.52 + sb * 0.48) * 0.88 + 6;
+      } else if (filterName === 'bw') {
+        let gray = 0.299 * r + 0.587 * g + 0.114 * b;
+        gray = (gray - 128) * 1.18 + 132;
+        r = g = b = gray;
+      }
+      d[i] = clamp255(r);
+      d[i + 1] = clamp255(g);
+      d[i + 2] = clamp255(b);
+    }
+    ctx.putImageData(imgData, 0, 0);
+  }
+
+  function drawFilteredCutout(ctx, cutImg, dx, dy, dw, dh, filterName) {
+    if (!filterName || filterName === 'none') {
+      ctx.drawImage(cutImg, dx, dy, dw, dh);
+      return;
+    }
+    const tmp = document.createElement('canvas');
+    tmp.width = Math.max(1, Math.round(dw));
+    tmp.height = Math.max(1, Math.round(dh));
+    tmp.getContext('2d').drawImage(cutImg, 0, 0, tmp.width, tmp.height);
+    applyPixelFilterToCanvas(tmp, filterName);
+    ctx.drawImage(tmp, dx, dy, dw, dh);
+  }
+
+  function drawFilteredCover(ctx, img, dx, dy, dw, dh, filterName) {
+    if (!filterName || filterName === 'none') {
+      drawCoverImage(ctx, img, dx, dy, dw, dh);
+      return;
+    }
+    const tmp = document.createElement('canvas');
+    tmp.width = Math.max(1, Math.round(dw));
+    tmp.height = Math.max(1, Math.round(dh));
+    drawCoverImage(tmp.getContext('2d'), img, 0, 0, tmp.width, tmp.height);
+    applyPixelFilterToCanvas(tmp, filterName);
+    ctx.drawImage(tmp, dx, dy, dw, dh);
+  }
+
   function roundRect(ctx, x, y, w, h, r) {
     ctx.beginPath();
     ctx.moveTo(x + r, y);
@@ -1215,23 +1289,17 @@
 
         // 2. Draw user's background-removed cutout nicely on the LEFT side (or raw fallback while processing)
         if (cutImg) {
-          ctx.filter = getCanvasFilter(filterName);
           const ch = rect.h * 0.94;
           const cw = ch * (cutImg.width / cutImg.height);
           const cx = rect.x + (i === 3 ? rect.w * 0.02 : -cw * 0.06);
           const cy = rect.y + rect.h - ch;
-          ctx.drawImage(cutImg, cx, cy, cw, ch);
-          ctx.filter = 'none';
+          drawFilteredCutout(ctx, cutImg, cx, cy, cw, ch, filterName);
         } else if (img) {
-          ctx.filter = getCanvasFilter(filterName);
-          drawCoverImage(ctx, img, rect.x, rect.y, rect.w, rect.h);
-          ctx.filter = 'none';
+          drawFilteredCover(ctx, img, rect.x, rect.y, rect.w, rect.h, filterName);
         }
       } else {
         if (img) {
-          ctx.filter = getCanvasFilter(filterName);
-          drawCoverImage(ctx, img, rect.x, rect.y, rect.w, rect.h);
-          ctx.filter = 'none';
+          drawFilteredCover(ctx, img, rect.x, rect.y, rect.w, rect.h, filterName);
         } else {
           ctx.fillStyle = hasBgImg ? 'rgba(255, 250, 240, 0.22)' : `${config.bg}88`;
           ctx.fillRect(rect.x, rect.y, rect.w, rect.h);

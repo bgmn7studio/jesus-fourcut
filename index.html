@@ -258,7 +258,7 @@
         <div class="strip-tilt rounded-xl p-2 bg-white shadow-2xl border border-white/80 w-[176px] sm:w-[215px] lg:w-[228px]">
           <canvas id="homePreviewCanvas" width="600" height="1800" class="w-full h-auto rounded-lg block"></canvas>
         </div>
-        <span class="mt-2.5 text-xs font-bold px-3 py-1 rounded-full bg-white/80 text-slate-700 shadow-sm">미리보기 프레임 (설정에서 자유롭게 수정)</span>
+
       </div>
     </div>
   </section>
@@ -445,15 +445,14 @@
         <p class="mt-4 text-xs opacity-70">
           단축키: <kbd class="px-1.5 py-0.5 rounded bg-white/80 font-mono">Space</kbd> 처음으로 ·
           <kbd class="px-1.5 py-0.5 rounded bg-white/80 font-mono">P</kbd> 인쇄 ·
-          <kbd class="px-1.5 py-0.5 rounded bg-white/80 font-mono">R</kbd> 다시 찍기 ·
-          <kbd class="px-1.5 py-0.5 rounded bg-white/80 font-mono">S</kbd> 설정
+          <kbd class="px-1.5 py-0.5 rounded bg-white/80 font-mono">R</kbd> 다시 찍기
         </p>
       </div>
     </div>
   </section>
 
   <!-- Floating Settings Gear Button -->
-  <button id="openSettingsBtn" type="button" title="운영자 설정 (S)" class="fixed bottom-3.5 right-3.5 sm:bottom-5 sm:right-5 z-40 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-white/90 hover:bg-white shadow-xl border-2 flex items-center justify-center text-xl sm:text-2xl cursor-pointer transition hover:rotate-45" style="border-color: var(--accent); color: var(--accent);">
+  <button id="openSettingsBtn" type="button" aria-hidden="true" tabindex="-1" class="hidden">
     ⚙
   </button>
 
@@ -2407,11 +2406,7 @@
       else if (currentScreen !== 'home') showScreen('home');
       return;
     }
-    if (e.key.toLowerCase() === 's') {
-      if (modalOpen) closeSettings();
-      else openSettings();
-      return;
-    }
+
     if (modalOpen) return;
 
     if (e.key === ' ' || e.key === 'Enter') {
